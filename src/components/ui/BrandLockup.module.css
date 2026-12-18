@@ -1,0 +1,51 @@
+.lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  min-height: 48px;
+  color: var(--color-navy);
+  text-decoration: none;
+}
+
+.mark {
+  width: 46px;
+  height: 46px;
+  flex: none;
+  border-radius: 50%;
+}
+
+.word {
+  font-size: 1.28rem;
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 1;
+}
+
+.lockup img {
+  display: block;
+  height: 58px;
+  width: auto;
+}
+
+.light {
+  padding: 0.28rem 0.7rem 0.18rem;
+  border-radius: 14px;
+  background: white;
+}
+
+@media (max-width: 640px) {
+  .lockup img {
+    height: 46px;
+  }
+}
+
+@media (max-width: 420px) {
+  .word {
+    font-size: 1.12rem;
+  }
+
+  .mark {
+    width: 40px;
+    height: 40px;
+  }
+}

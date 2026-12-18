@@ -1,0 +1,38 @@
+export const locations = [
+  {
+    id: "d90",
+    directions: "SURTIDULCES D90, Pasillo CD Local D 90, CEDA, Iztapalapa, 09040 Ciudad de México, CDMX, México",
+    name: "Surtidulces D90",
+    unit: "Pasillo CD · Local D90",
+    address: "CEDA, Iztapalapa, 09040 Ciudad de México, CDMX",
+    phone: "55 5600 7337",
+    label: "D90", lat: 19.37674, lng: -99.08867, focus: 12,
+  },
+  {
+    id: "h80",
+    directions: "SURTIDULCES H80, Pasillo D - E Local H80, CEDA, Iztapalapa, 09040 Ciudad de México, CDMX, México",
+    name: "Surtidulces H80",
+    unit: "Pasillo D–E · Local H80",
+    address: "CEDA, Iztapalapa, 09040 Ciudad de México, CDMX",
+    phone: "55 5694 0986",
+    label: "H80", lat: 19.37528, lng: -99.09171, focus: 69,
+  },
+  {
+    id: "ef",
+    directions: "SURTIDULCES pasillo 2 locales 71-73-75, Central de Abastos Iztapalapa Pasillo 2 Locales 71 y 73, Guadalupe del Moral, Iztapalapa, 09300 Ciudad de México, CDMX, México",
+    name: "Surtidulces EF",
+    unit: "Pasillo 2 · Locales 71, 73 y 75",
+    address: "Central de Abasto, Guadalupe del Moral, Iztapalapa, 09300 Ciudad de México, CDMX",
+    phone: "55 5600 0460",
+    label: "EF", lat: 19.37620, lng: -99.09270, focus: 0,
+  },
+  {
+    id: "gh",
+    directions: "Surtidulces GH y Galletero, Zona de Abarrotes, Pasillo 2 locales 105,107 y 109, CEDA, Iztapalapa, 09040 Ejido del Centro, CDMX, México",
+    name: "Surtidulces GH y Galletero",
+    unit: "Pasillo 2 · Locales 105, 107 y 109",
+    address: "Zona de Abarrotes, CEDA, Iztapalapa, 09040 Ejido del Centro, CDMX",
+    phone: "55 5600 7054",
+    label: "GH", lat: 19.37548, lng: -99.09269, focus: 18,
+  },
+];

@@ -1,0 +1,17 @@
+.seal {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 12px 18px rgba(13, 23, 79, 0.28));
+}
+
+.ring,
+.center {
+  font-family: var(--font-ui);
+  font-weight: 800;
+}
+
+.centerName {
+  font-family: var(--font-display);
+  font-weight: 600;
+}

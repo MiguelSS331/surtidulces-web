@@ -1,0 +1,38 @@
+.heading, .info { display:flex; align-items:center; justify-content:space-between; gap:2rem; }
+.heading h2 { text-wrap:balance; }
+.section :global(.lede) { max-width:none; }
+.buy {
+  display:inline-flex; flex:none; align-items:center; justify-content:center;
+  gap:.625rem; padding:.625rem 1rem .625rem 1.25rem; border-radius:999px;
+  background:#FFE600; color:var(--color-navy); font-weight:800; font-size:.95rem;
+  text-decoration:none; transition:transform .2s;
+}
+.buy img { width:36px; height:auto; }
+.buy:hover { transform:translateY(-2px); }
+.tag { color:var(--color-red-deep); font-weight:800; margin:.8rem 0 1.4rem; }
+.map { position:relative; height:clamp(350px,49vw,610px); overflow:hidden; border-radius:24px; background:#dcebf3; }
+.map .base, .routes { position:absolute; inset:0; width:100%; height:100%; }
+.routes { pointer-events:none; visibility:hidden; fill:#df202b; }
+.visible { visibility:visible; }
+.routes g { transition:opacity .18s; }
+.routes g path { fill:none; stroke-linecap:round; }
+.routes g path:first-child { stroke:#df202b; opacity:.82; }
+.routes g path:nth-child(2) { pointer-events:stroke; }
+.routes g circle { stroke:white; stroke-width:1.2; pointer-events:all; }
+.routes:has(g:hover) g:not(:hover) { opacity:.07; }
+@media (prefers-reduced-motion:no-preference) {
+  .visible g path:first-child { stroke-dasharray:1; animation:flow 1.25s ease-out backwards; }
+  .visible g circle { animation:appear .3s backwards; }
+}
+@keyframes flow { from { stroke-dashoffset:1; } to { stroke-dashoffset:0; } }
+@keyframes appear { from { opacity:0; } to { opacity:1; } }
+.info { margin-top:1.5rem; line-height:1.6; color:var(--color-ink-soft); }
+.info h3 { font-size:1.55rem; line-height:1.2; margin:0; color:var(--color-navy); }
+.info p { margin:.5rem 0 0; }
+.info > p { flex:0 0 32%; border-left:3px solid #ffca05; padding-left:1.25rem; }
+.info > p strong { display:block; color:var(--color-navy); }
+@media(max-width:800px) {
+  .heading,.info { flex-direction:column; align-items:flex-start; gap:1rem; }
+  .buy { font-size:.9rem; padding:.625rem 1rem; gap:.5rem; max-width:100%; }
+  .buy img { width:32px; }
+}

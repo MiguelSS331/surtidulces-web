@@ -1,0 +1,76 @@
+.swing {
+  transform-origin: 50% 0%;
+  animation: sway 5.6s ease-in-out infinite alternate;
+}
+
+.svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  --open: 0;
+}
+
+.flap {
+  transform-box: view-box;
+  transform-origin: var(--hx) var(--hy);
+  transform: rotate(calc(var(--open, 0) * var(--spin)));
+}
+
+.strip {
+  transform-box: fill-box;
+  transform-origin: 50% 0%;
+  animation: strip-sway 2.2s ease-in-out infinite alternate;
+}
+
+.swing[data-held="true"],
+.swing[data-held="true"] .strip {
+  animation-play-state: paused;
+}
+
+.svg [data-sweet] {
+  opacity: 0;
+}
+
+@keyframes sway {
+  from {
+    transform: rotate(-4.2deg);
+  }
+  to {
+    transform: rotate(4.2deg);
+  }
+}
+
+@keyframes strip-sway {
+  from {
+    transform: rotate(-3deg);
+  }
+  to {
+    transform: rotate(3.2deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .swing,
+  .strip {
+    animation: none;
+  }
+
+  .swing {
+    transform: rotate(-2.5deg);
+  }
+
+  .svg {
+    --open: 1;
+  }
+
+  .flap {
+    transform-box: view-box;
+    transform-origin: var(--hx) var(--hy);
+    transform: rotate(var(--spin));
+  }
+
+  .svg [data-sweet] {
+    opacity: 1;
+  }
+}

@@ -1,0 +1,25 @@
+:root {
+  --color-red: #f84038;
+  --color-red-deep: #c5362f;
+  --color-navy: #081050;
+  --color-navy-soft: #15206a;
+  --color-blue: #0080c8;
+  --color-blue-deep: #2c6ca3;
+  --color-cream: #fafaf7;
+  --color-cream-deep: #f1efe6;
+  --color-gold: #f5c84b;
+  --color-ink: #0d174f;
+  --color-ink-soft: #3c4468;
+  --color-line: rgba(13, 23, 79, 0.12);
+  --color-white: #ffffff;
+
+  --font-ui: "Roboto Variable", "Segoe UI", sans-serif;
+  --font-display: "Roboto Variable", "Segoe UI", sans-serif;
+
+  --top-offset: 112px;
+  --wrap: min(1120px, calc(100% - 2rem));
+  --shadow: 0 18px 40px rgba(13, 23, 79, 0.12);
+  --radius: 18px;
+
+  color-scheme: light;
+}

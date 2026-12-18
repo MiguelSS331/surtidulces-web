@@ -1,0 +1,514 @@
+{
+  "version": 8,
+  "name": "Surtidulces | Destinos online — Claro",
+  "metadata": {
+    "description": "Mapa base claro con acentos coral Surtidulces; pensado para visualizar destinos y zonas de venta online en México.",
+    "attribution": "© OpenStreetMap contributors, OpenMapTiles, OpenFreeMap",
+    "surtidulces:palette": {
+      "fondo": "#FAFAF8",
+      "agua": "#DCEBF3",
+      "vialidades": "#CDD6E0",
+      "etiquetas": "#344764",
+      "destinos": "#EB5048",
+      "azul-marca": "#0D174F"
+    }
+  },
+  "center": [-102.55, 23.6],
+  "zoom": 4.1,
+  "bearing": 0,
+  "pitch": 0,
+  "sources": {
+    "openmaptiles": {
+      "type": "vector",
+      "url": "https://tiles.openfreemap.org/planet/latest",
+      "attribution": "© OpenStreetMap contributors · OpenMapTiles · OpenFreeMap"
+    },
+    "destinos-online": {
+      "type": "geojson",
+      "data": {"type": "FeatureCollection", "features": []}
+    },
+    "zonas-online": {
+      "type": "geojson",
+      "data": {"type": "FeatureCollection", "features": []}
+    }
+  },
+  "glyphs": "https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf",
+  "layers": [
+    {
+      "id": "01 · Fondo marfil",
+      "type": "background",
+      "paint": {"background-color": "#FAFAF8"}
+    },
+    {
+      "id": "02 · Zonas urbanas",
+      "type": "fill",
+      "source": "openmaptiles",
+      "source-layer": "landuse",
+      "filter": [
+        "all",
+        ["==", ["geometry-type"], "Polygon"],
+        ["==", ["get", "class"], "residential"]
+      ],
+      "paint": {"fill-color": "#F0F1F0", "fill-opacity": 0.56}
+    },
+    {
+      "id": "03 · Parques",
+      "type": "fill",
+      "source": "openmaptiles",
+      "source-layer": "park",
+      "filter": ["==", ["geometry-type"], "Polygon"],
+      "paint": {"fill-color": "#EAF2EA", "fill-opacity": 0.86}
+    },
+    {
+      "id": "04 · Zonas verdes",
+      "type": "fill",
+      "source": "openmaptiles",
+      "source-layer": "landcover",
+      "filter": [
+        "all",
+        ["==", ["geometry-type"], "Polygon"],
+        ["match", ["get", "class"], ["wood", "grass"], true, false]
+      ],
+      "paint": {"fill-color": "#EEF3EC", "fill-opacity": 0.5}
+    },
+    {
+      "id": "05 · Agua",
+      "type": "fill",
+      "source": "openmaptiles",
+      "source-layer": "water",
+      "filter": ["==", ["geometry-type"], "Polygon"],
+      "paint": {"fill-color": "#DCEBF3"}
+    },
+    {
+      "id": "06 · Ríos",
+      "type": "line",
+      "source": "openmaptiles",
+      "source-layer": "waterway",
+      "filter": ["==", ["geometry-type"], "LineString"],
+      "paint": {
+        "line-color": "#C7DFEC",
+        "line-opacity": 0.8,
+        "line-width": [
+          "interpolate",
+          ["linear"],
+          ["zoom"],
+          4,
+          0.55,
+          11,
+          1.3,
+          16,
+          2.2
+        ]
+      }
+    },
+    {
+      "id": "07 · Edificios discretos",
+      "type": "fill",
+      "source": "openmaptiles",
+      "source-layer": "building",
+      "minzoom": 13,
+      "paint": {
+        "fill-color": "#E9EBEC",
+        "fill-outline-color": "#E0E4E6",
+        "fill-opacity": 0.6
+      }
+    },
+    {
+      "id": "08 · Caminos peatonales",
+      "type": "line",
+      "source": "openmaptiles",
+      "source-layer": "transportation",
+      "minzoom": 13,
+      "filter": [
+        "all",
+        ["==", ["geometry-type"], "LineString"],
+        ["match", ["get", "class"], ["path", "pedestrian"], true, false]
+      ],
+      "layout": {"line-cap": "round", "line-join": "round"},
+      "paint": {
+        "line-color": "#E5E8E7",
+        "line-width": ["interpolate", ["linear"], ["zoom"], 13, 0.5, 17, 1.5]
+      }
+    },
+    {
+      "id": "09 · Calles menores",
+      "type": "line",
+      "source": "openmaptiles",
+      "source-layer": "transportation",
+      "minzoom": 10,
+      "filter": [
+        "all",
+        ["==", ["geometry-type"], "LineString"],
+        [
+          "match",
+          ["get", "class"],
+          ["minor", "service", "residential", "track"],
+          true,
+          false
+        ]
+      ],
+      "layout": {"line-cap": "round", "line-join": "round"},
+      "paint": {
+        "line-color": "#E1E5E8",
+        "line-width": [
+          "interpolate",
+          ["linear"],
+          ["zoom"],
+          10,
+          0.4,
+          14,
+          1.15,
+          18,
+          4
+        ]
+      }
+    },
+    {
+      "id": "10 · Calles terciarias",
+      "type": "line",
+      "source": "openmaptiles",
+      "source-layer": "transportation",
+      "minzoom": 8,
+      "filter": [
+        "all",
+        ["==", ["geometry-type"], "LineString"],
+        ["match", ["get", "class"], ["tertiary"], true, false]
+      ],
+      "layout": {"line-cap": "round", "line-join": "round"},
+      "paint": {
+        "line-color": "#D7DDE2",
+        "line-width": [
+          "interpolate",
+          ["linear"],
+          ["zoom"],
+          8,
+          0.65,
+          13,
+          1.8,
+          17,
+          4
+        ]
+      }
+    },
+    {
+      "id": "11 · Avenidas principales",
+      "type": "line",
+      "source": "openmaptiles",
+      "source-layer": "transportation",
+      "minzoom": 6,
+      "filter": [
+        "all",
+        ["==", ["geometry-type"], "LineString"],
+        ["match", ["get", "class"], ["primary", "secondary"], true, false]
+      ],
+      "layout": {"line-cap": "round", "line-join": "round"},
+      "paint": {
+        "line-color": "#CDD6E0",
+        "line-width": [
+          "interpolate",
+          ["linear"],
+          ["zoom"],
+          6,
+          0.65,
+          11,
+          1.7,
+          16,
+          5
+        ]
+      }
+    },
+    {
+      "id": "12 · Autopistas",
+      "type": "line",
+      "source": "openmaptiles",
+      "source-layer": "transportation",
+      "minzoom": 5,
+      "filter": [
+        "all",
+        ["==", ["geometry-type"], "LineString"],
+        ["match", ["get", "class"], ["motorway", "trunk"], true, false]
+      ],
+      "layout": {"line-cap": "round", "line-join": "round"},
+      "paint": {
+        "line-color": "#BFCBDA",
+        "line-opacity": 0.85,
+        "line-width": [
+          "interpolate",
+          ["linear"],
+          ["zoom"],
+          5,
+          0.85,
+          10,
+          2.25,
+          15,
+          5.75
+        ]
+      }
+    },
+    {
+      "id": "13 · Límites estatales",
+      "type": "line",
+      "source": "openmaptiles",
+      "source-layer": "boundary",
+      "minzoom": 3,
+      "filter": [
+        "all",
+        [">=", ["get", "admin_level"], 3],
+        ["<=", ["get", "admin_level"], 6],
+        ["!=", ["get", "maritime"], 1]
+      ],
+      "paint": {
+        "line-color": "#C5CDD7",
+        "line-opacity": 0.75,
+        "line-dasharray": [2, 1.5],
+        "line-width": [
+          "interpolate",
+          ["linear"],
+          ["zoom"],
+          3,
+          0.5,
+          7,
+          1.1,
+          10,
+          1.65
+        ]
+      }
+    },
+    {
+      "id": "14 · Límites nacionales",
+      "type": "line",
+      "source": "openmaptiles",
+      "source-layer": "boundary",
+      "minzoom": 2,
+      "filter": [
+        "all",
+        ["==", ["get", "admin_level"], 2],
+        ["!=", ["get", "maritime"], 1]
+      ],
+      "paint": {
+        "line-color": "#A7B2C1",
+        "line-opacity": 0.82,
+        "line-width": [
+          "interpolate",
+          ["linear"],
+          ["zoom"],
+          2,
+          1.1,
+          8,
+          1.7,
+          12,
+          2.4
+        ]
+      }
+    },
+    {
+      "id": "15 · Etiquetas de agua",
+      "type": "symbol",
+      "source": "openmaptiles",
+      "source-layer": "water_name",
+      "minzoom": 5,
+      "filter": ["==", ["geometry-type"], "Point"],
+      "layout": {
+        "text-field": ["coalesce", ["get", "name:es"], ["get", "name"], ""],
+        "text-font": ["Noto Sans Italic"],
+        "text-size": ["interpolate", ["linear"], ["zoom"], 5, 10, 11, 12],
+        "text-max-width": 8
+      },
+      "paint": {
+        "text-color": "#7B9CB1",
+        "text-opacity": 0.75,
+        "text-halo-color": "#FFFFFF",
+        "text-halo-width": 1
+      }
+    },
+    {
+      "id": "16 · Nombres de vías",
+      "type": "symbol",
+      "source": "openmaptiles",
+      "source-layer": "transportation_name",
+      "minzoom": 12,
+      "filter": [
+        "all",
+        ["==", ["geometry-type"], "LineString"],
+        [
+          "match",
+          ["get", "class"],
+          ["primary", "secondary", "tertiary", "minor"],
+          true,
+          false
+        ]
+      ],
+      "layout": {
+        "symbol-placement": "line",
+        "symbol-spacing": 500,
+        "text-field": ["coalesce", ["get", "name:es"], ["get", "name"], ""],
+        "text-font": ["Noto Sans Regular"],
+        "text-size": 11,
+        "text-max-width": 8
+      },
+      "paint": {
+        "text-color": "#8994A3",
+        "text-halo-color": "#FFFFFF",
+        "text-halo-width": 1.1
+      }
+    },
+    {
+      "id": "20 · Países",
+      "type": "symbol",
+      "source": "openmaptiles",
+      "source-layer": "place",
+      "maxzoom": 6.5,
+      "filter": ["==", ["get", "class"], "country"],
+      "layout": {
+        "text-field": ["coalesce", ["get", "name:es"], ["get", "name"], ""],
+        "text-font": ["Noto Sans Bold"],
+        "text-letter-spacing": 0.09,
+        "text-size": ["interpolate", ["linear"], ["zoom"], 2, 11, 5, 17],
+        "text-max-width": 10
+      },
+      "paint": {
+        "text-color": "#273B5C",
+        "text-opacity": 0.86,
+        "text-halo-color": "#FFFFFF",
+        "text-halo-width": 1.8
+      }
+    },
+    {
+      "id": "17 · Nombres de estados",
+      "type": "symbol",
+      "source": "openmaptiles",
+      "source-layer": "place",
+      "minzoom": 4,
+      "maxzoom": 8,
+      "filter": ["==", ["get", "class"], "state"],
+      "layout": {
+        "text-field": ["coalesce", ["get", "name:es"], ["get", "name"], ""],
+        "text-font": ["Noto Sans Regular"],
+        "text-transform": "uppercase",
+        "text-letter-spacing": 0.14,
+        "text-max-width": 9,
+        "text-size": ["interpolate", ["linear"], ["zoom"], 4, 10, 7, 13]
+      },
+      "paint": {
+        "text-color": "#8996A8",
+        "text-halo-color": "#FFFFFF",
+        "text-halo-width": 1.7
+      }
+    },
+    {
+      "id": "18 · Localidades",
+      "type": "symbol",
+      "source": "openmaptiles",
+      "source-layer": "place",
+      "minzoom": 8.5,
+      "filter": ["match", ["get", "class"], ["town", "village"], true, false],
+      "layout": {
+        "text-field": ["coalesce", ["get", "name:es"], ["get", "name"], ""],
+        "text-font": ["Noto Sans Regular"],
+        "text-size": ["interpolate", ["linear"], ["zoom"], 8.5, 10, 13, 13],
+        "text-max-width": 8
+      },
+      "paint": {
+        "text-color": "#67778E",
+        "text-halo-color": "#FFFFFF",
+        "text-halo-width": 1.4
+      }
+    },
+    {
+      "id": "19 · Ciudades",
+      "type": "symbol",
+      "source": "openmaptiles",
+      "source-layer": "place",
+      "minzoom": 3.5,
+      "filter": ["==", ["get", "class"], "city"],
+      "layout": {
+        "text-field": ["coalesce", ["get", "name:es"], ["get", "name"], ""],
+        "text-font": ["Noto Sans Regular"],
+        "text-size": [
+          "interpolate",
+          ["linear"],
+          ["zoom"],
+          3.5,
+          11,
+          8,
+          14,
+          12,
+          17
+        ],
+        "text-max-width": 9,
+        "text-letter-spacing": 0.01,
+        "text-padding": 3
+      },
+      "paint": {
+        "text-color": "#344764",
+        "text-halo-color": "#FFFFFF",
+        "text-halo-width": 1.6,
+        "text-halo-blur": 0.2
+      }
+    },
+    {
+      "id": "21 · Zonas online (relleno)",
+      "type": "fill",
+      "source": "zonas-online",
+      "filter": ["==", ["geometry-type"], "Polygon"],
+      "paint": {"fill-color": "#EB5048", "fill-opacity": 0.14}
+    },
+    {
+      "id": "22 · Zonas online (contorno)",
+      "type": "line",
+      "source": "zonas-online",
+      "filter": ["==", ["geometry-type"], "Polygon"],
+      "paint": {
+        "line-color": "#EB5048",
+        "line-opacity": 0.65,
+        "line-width": ["interpolate", ["linear"], ["zoom"], 4, 1.2, 9, 2]
+      }
+    },
+    {
+      "id": "23 · Destinos (aura)",
+      "type": "circle",
+      "source": "destinos-online",
+      "filter": ["==", ["geometry-type"], "Point"],
+      "paint": {
+        "circle-radius": ["interpolate", ["linear"], ["zoom"], 4, 13, 10, 18],
+        "circle-color": "#EB5048",
+        "circle-opacity": 0.15,
+        "circle-blur": 0.4
+      }
+    },
+    {
+      "id": "24 · Destinos (punto)",
+      "type": "circle",
+      "source": "destinos-online",
+      "filter": ["==", ["geometry-type"], "Point"],
+      "paint": {
+        "circle-radius": ["interpolate", ["linear"], ["zoom"], 4, 5.5, 10, 8],
+        "circle-color": "#EB5048",
+        "circle-stroke-color": "#FFFFFF",
+        "circle-stroke-width": 2.5
+      }
+    },
+    {
+      "id": "25 · Destinos (nombre)",
+      "type": "symbol",
+      "source": "destinos-online",
+      "minzoom": 5,
+      "filter": ["==", ["geometry-type"], "Point"],
+      "layout": {
+        "text-field": ["coalesce", ["get", "nombre"], ["get", "name"], ""],
+        "text-font": ["Noto Sans Bold"],
+        "text-size": ["interpolate", ["linear"], ["zoom"], 5, 11, 10, 13],
+        "text-offset": [0, 1.4],
+        "text-anchor": "top",
+        "text-max-width": 11,
+        "text-allow-overlap": false
+      },
+      "paint": {
+        "text-color": "#0D174F",
+        "text-halo-color": "#FFFFFF",
+        "text-halo-width": 2
+      }
+    }
+  ],
+  "id": "yy577u4"
+}
